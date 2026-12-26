@@ -1,0 +1,10 @@
+# Local config files
+.obsidian/
+.claude/*.local.json
+
+# Third-party skills. Restore them with: npx skills install
+.agents/skills/
+.claude/skills/
+
+# Private planning notes.
+planning/
