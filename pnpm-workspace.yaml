@@ -4,3 +4,8 @@ packages:
 allowBuilds:
   '@prisma/engines': true
   prisma: true
+
+# Prisma 7 asks for older versions of these with known security problems
+overrides:
+  effect: 3.22.6
+  mysql2: 3.27.0
