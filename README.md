@@ -16,6 +16,22 @@ pnpm dev
 
 Open http://localhost:5173. The API runs at http://localhost:3000/api, and the site forwards anything under `/api` to it.
 
+### Connect a database
+
+The site and the API start without one. To connect your own, install [PostgreSQL](https://www.postgresql.org/download/) 18 and copy the example settings:
+
+```sh
+cp apps/api/.env.example apps/api/.env
+```
+
+Put your Postgres password and port in `apps/api/.env`, then create the database:
+
+```sh
+pnpm db:migrate
+```
+
+Restart `pnpm dev` and open http://localhost:5173/api/health/database to check the connection.
+
 ## Folders
 
 | Folder | What goes there |
@@ -32,6 +48,7 @@ Run these from the main folder.
 | Command | What it does |
 |---|---|
 | `pnpm dev` | Starts the website and the API, and reloads them when files change |
+| `pnpm db:migrate` | Creates your local database, or updates it after the tables change |
 | `pnpm check` | Runs the type check, linter, tests and build. Run it before opening a pull request. |
 | `pnpm test` | Runs the tests only |
 | `pnpm lint` | Runs the linter only |
