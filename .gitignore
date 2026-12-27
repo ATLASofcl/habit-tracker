@@ -8,3 +8,12 @@
 
 # Private planning notes.
 planning/
+
+# Installed packages and generated files
+node_modules/
+build/
+.react-router/
+
+# Secrets. Commit only the example file
+.env*
+!.env.example

@@ -1,2 +1,43 @@
 # habit-tracker
 Next generation of habit tracking
+
+The project setup is in place. Features are still being planned.
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org) 26 and [pnpm](https://pnpm.io/installation) 12.
+
+```sh
+git clone https://github.com/ATLASofcl/habit-tracker.git
+cd habit-tracker
+pnpm install
+pnpm dev
+```
+
+Open http://localhost:5173. The API runs at http://localhost:3000/api, and the site forwards anything under `/api` to it.
+
+## Folders
+
+| Folder | What goes there |
+|---|---|
+| `apps/web` | The website: React, React Router and Tailwind CSS |
+| `apps/api` | The API: Hono on Node.js |
+| `packages/shared` | Code used by more than one app |
+| [`docs/adr`](docs/adr) | Big decisions and the reasons behind them |
+
+## Commands
+
+Run these from the main folder.
+
+| Command | What it does |
+|---|---|
+| `pnpm dev` | Starts the website and the API, and reloads them when files change |
+| `pnpm check` | Runs the type check, linter, tests and build. Run it before opening a pull request. |
+| `pnpm test` | Runs the tests only |
+| `pnpm lint` | Runs the linter only |
+
+To add a library to one part of the project, name that part: `pnpm --filter @habit-tracker/web add <library>`.
+
+## License
+
+[Apache 2.0](LICENSE)
