@@ -38,8 +38,8 @@ Restart `pnpm dev` and open http://localhost:5173/api/health/database to check t
 |---|---|
 | `apps/web` | The website: React, React Router and Tailwind CSS |
 | `apps/api` | The API: Hono on Node.js |
-| `packages/shared` | Code used by more than one app |
-| [`docs/adr`](docs/adr) | Big decisions and the reasons behind them |
+| `packages/shared` | Code used by more than one app, explained in [shared logic](docs/shared-logic.md) |
+| [`docs`](docs) | The [glossary](docs/glossary.md), and [big decisions](docs/adr) with the reasons behind them |
 
 ## Commands
 
