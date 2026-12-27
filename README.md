@@ -23,6 +23,7 @@ Open http://localhost:5173. The API runs at http://localhost:3000/api, and the s
 | `apps/web` | The website: React, React Router and Tailwind CSS |
 | `apps/api` | The API: Hono on Node.js |
 | `packages/shared` | Code used by more than one app |
+| [`docs/adr`](docs/adr) | Big decisions and the reasons behind them |
 
 ## Commands
 
