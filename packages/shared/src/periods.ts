@@ -1,5 +1,5 @@
 import { addDays, daysBetween, startOfWeek, weekdayOf, type Day } from "./day.ts";
-import type { CheckIn, Goal, HabitChange, HabitHistory } from "./habit.ts";
+import type { CheckIn, Goal, HabitChange, HabitHistory, HabitSettings } from "./habit.ts";
 
 /**
  * How a day or week turned out.
@@ -19,6 +19,8 @@ export interface Period {
   end: Day;
   /** The goal it was judged by. `goal.per` says whether this is a day or a week. */
   goal: Goal;
+  /** What its amounts were counted in. The newest settings can already have a different unit. */
+  unit?: string;
   result: Result;
   /** What was recorded. `days` only counts days that were good enough for the goal. */
   progress: { days: number; times: number; amount: number };
@@ -59,20 +61,20 @@ export function habitPeriods(
   const changes = appliedChanges(history);
   const checkInOn = new Map(checkIns.map((checkIn) => [checkIn.day, checkIn]));
 
-  /** The goal a day belongs to, or nothing while the habit is archived. */
-  function goalOn(day: Day): Goal | undefined {
+  /** The settings a day belongs to, or nothing while the habit is archived. */
+  function settingsOn(day: Day): HabitSettings | undefined {
     const index = changes.findLastIndex((change) => change.startsOn <= day);
     const change = changes[index];
-    if (change?.type !== "archived") return change?.settings.goal;
+    if (change?.type !== "archived") return change?.settings;
     // The day it was archived still belongs to the goal it had until then
-    return change.startsOn === day ? changes[index - 1]?.settings.goal : undefined;
+    return change.startsOn === day ? changes[index - 1]?.settings : undefined;
   }
 
   /** The last day of the week that starts on `start`, which is earlier if the weekly goal ended. */
   function weekEnd(start: Day): Day {
     let end = start;
     for (let day = start; day <= addDays(startOfWeek(start), 6); day = addDays(day, 1)) {
-      const goal = goalOn(day);
+      const goal = settingsOn(day)?.goal;
       if (goal?.per === "day") break;
       // Archived days are passed over, so archiving and restoring in one week doesn't split it
       if (goal) end = day;
@@ -80,7 +82,7 @@ export function habitPeriods(
     return end;
   }
 
-  function judge(start: Day, end: Day, goal: Goal): Period {
+  function judge(start: Day, end: Day, { goal, unit }: HabitSettings): Period {
     const progress = { days: 0, times: 0, amount: 0 };
     let todayCounts = false;
     for (let day = start; day <= end; day = addDays(day, 1)) {
@@ -116,7 +118,7 @@ export function habitPeriods(
       return startedLate(start, end, goal) ? "not-counted" : "missed";
     }
 
-    return { start, end, goal, result: result(), progress, daysLeft };
+    return { start, end, goal, unit, result: result(), progress, daysLeft };
   }
 
   /** Whether the habit was created or restored during this day or week, with the checkbox off. */
@@ -138,10 +140,10 @@ export function habitPeriods(
   const periods: Period[] = [];
   let day = changes[0]?.startsOn ?? addDays(today, 1);
   while (day <= today) {
-    const end = goalOn(day)?.per === "week" ? weekEnd(day) : day;
+    const end = settingsOn(day)?.goal.per === "week" ? weekEnd(day) : day;
     // If the goal changed during a week, the newest one judges all of it
-    const goal = goalOn(end);
-    if (goal) periods.push(judge(day, end, goal));
+    const settings = settingsOn(end);
+    if (settings) periods.push(judge(day, end, settings));
     day = addDays(end, 1);
   }
   return periods;

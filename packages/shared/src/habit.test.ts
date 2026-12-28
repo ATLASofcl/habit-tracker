@@ -229,9 +229,13 @@ describe("editing a habit", () => {
     const start = created(water(8), LAST_MON);
     expect(canApplyNow(start, water(2, "litres"), MON)).toBe(false);
     expect(canApplyNow(start, water(10), MON)).toBe(true);
-    expect(canApplyNow(start, habit(everyDay()), MON)).toBe(false);
+
     const history = edited(start, water(2, "litres"), MON, { startNow: true });
     expect(history.at(-1)).toMatchObject({ startsOn: TUE, startNow: false });
+    expect(canApplyNow(start, habit(everyDay()), MON)).toBe(false);
+    // Each day keeps the unit it was recorded in
+    expect(latest(history, [cups(MON, 5)], MON)?.unit).toBe("cups");
+    expect(latest(history, [], TUE)?.unit).toBe("litres");
   });
 
   test("a new name shows right away and leaves a waiting edit alone", () => {
