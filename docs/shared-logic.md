@@ -27,6 +27,7 @@ const current = habitPeriods(history, checkIns, today).at(-1);
 |---|---|
 | [habit.ts](../packages/shared/src/habit.ts) | What a goal, habit, change and check-in look like |
 | [periods.ts](../packages/shared/src/periods.ts) | `habitPeriods`: done, missed, open, off or not counted, for every day or week |
+| [streaks.ts](../packages/shared/src/streaks.ts) | `habitStreaks`: the current and longest streak, from the list `habitPeriods` returns |
 | [changes.ts](../packages/shared/src/changes.ts) | Creating, editing, archiving and restoring |
 | [input.ts](../packages/shared/src/input.ts) | Checks for the habit, sign-up and login forms |
 | [day.ts](../packages/shared/src/day.ts) | Calendar days as `YYYY-MM-DD` text |

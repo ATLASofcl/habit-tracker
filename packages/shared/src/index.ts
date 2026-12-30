@@ -4,4 +4,5 @@ export * from "./changes.ts";
 export * from "./day.ts";
 export * from "./habit.ts";
 export * from "./input.ts";
+export * from "./streaks.ts";
 export { habitPeriods, type Period, type Result } from "./periods.ts";
