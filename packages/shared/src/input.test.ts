@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { checkHabit, checkLogin, checkSignUp, PASSWORD_MAX } from "./input.ts";
+import { checkCheckIn, checkHabit, checkLogin, checkSignUp, PASSWORD_MAX } from "./input.ts";
 
 /** The fields with a message for a habit with this goal and unit. */
 function wrongFields(goal: unknown, unit?: string) {
@@ -80,3 +80,32 @@ test("login accepts a password of any length, but not an empty one", () => {
   });
   expect(checkLogin(null).ok).toBe(false);
 });
+
+test("a valid check-in comes back", () => {
+  const input = {day: "2026-12-28", times: 1, amount: 5}
+  expect(checkCheckIn(input)).toEqual({ ok: true, value: input })
+});
+
+test("ok with no amount", () => {
+  const input = {day: "2026-12-28", times: 1}
+  expect(checkCheckIn(input)).toEqual({ ok: true, value: input })
+});
+
+test("times has to be valid whole number", () => {
+  const inputZero = { day: "2026-12-28", times: 0 };
+  expect(checkCheckIn(inputZero)).toEqual({ ok: false, errors: { times: expect.any(String) } });
+
+  const inputHalf = { day: "2026-12-28", times: 1.5 };
+  expect(checkCheckIn(inputHalf)).toEqual({ ok: false, errors: { times: expect.any(String) } });
+});
+
+test("you cant check in a wrong day", () => {
+  const input = { day: "2026-02-30", times: 1 };
+  expect(checkCheckIn(input)).toEqual({ ok: false, errors: { day: expect.any(String) } });
+});
+
+test("amount needs to be a positive number", () => {
+  const input = { day: "2026-12-28", times: 1, amount: -5 };
+  expect(checkCheckIn(input)).toEqual({ ok: false, errors: { amount: expect.any(String) } });
+});
+
