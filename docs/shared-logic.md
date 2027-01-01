@@ -28,8 +28,9 @@ const current = habitPeriods(history, checkIns, today).at(-1);
 | [habit.ts](../packages/shared/src/habit.ts) | What a goal, habit, change and check-in look like |
 | [periods.ts](../packages/shared/src/periods.ts) | `habitPeriods`: done, missed, open, off or not counted, for every day or week |
 | [streaks.ts](../packages/shared/src/streaks.ts) | `habitStreaks`: the current and longest streak, from the list `habitPeriods` returns |
+| [stats.ts](../packages/shared/src/stats.ts) | `completionRate` for one habit, and `overallCompletionRate` across all of them |
 | [changes.ts](../packages/shared/src/changes.ts) | Creating, editing, archiving and restoring |
-| [input.ts](../packages/shared/src/input.ts) | Checks for the habit, sign-up and login forms |
+| [input.ts](../packages/shared/src/input.ts) | Checks for check-ins and the habit, sign-up and login forms |
 | [day.ts](../packages/shared/src/day.ts) | Calendar days as `YYYY-MM-DD` text |
 
 The tests beside these files show each rule with an example.
@@ -57,6 +58,17 @@ if (preview?.result === "missed") warn(preview.daysLeft);
 ```
 
 **List what is due today.** Skip habits where `isArchived(history)` is true or the last period's result is `off`.
+
+**Show streaks and completion rates.** They read the list from `habitPeriods`, one habit at a time. Both start over when a habit switches between daily and weekly.
+
+```ts
+const periods = habitPeriods(history, checkIns, today);
+
+habitStreaks(periods); // { current: 2, longest: 3 }
+completionRate(periods); // 0.75, or undefined if nothing was done or missed yet
+```
+
+`overallCompletionRate` takes each habit's rate and returns the average. It skips habits without one.
 
 ## In the API
 

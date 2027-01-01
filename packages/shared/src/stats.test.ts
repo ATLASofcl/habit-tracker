@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { completionRate, overallCompletionRate } from "./stats.ts";
-import { habitPeriods, type Period, type Result } from "./periods.ts";
+import { type Period, type Result } from "./periods.ts";
 
 function period(result: Result, per: "day" | "week" = "day"): Period {
   return {

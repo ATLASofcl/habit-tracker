@@ -2,7 +2,6 @@ import { expect, test } from "vitest";
 import { habitStreaks } from "./streaks.ts";
 import type { Period, Result } from "./periods.ts";
 
-
 function period(result: Result, per: "day" | "week" = "day"): Period {
   return {
     start: "2005-04-05",

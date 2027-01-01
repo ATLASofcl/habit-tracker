@@ -2,8 +2,8 @@
  * Checks for what people type into forms. The website uses them to show messages, and the API has
  * to run them again, because a request doesn't have to come from the website.
  */
-import type { Weekday } from "./day.ts";
-import type { Goal, HabitSettings } from "./habit.ts";
+import { isDay, type Weekday } from "./day.ts";
+import type { CheckIn, Goal, HabitSettings } from "./habit.ts";
 
 /** One message per field that needs fixing, in the order the fields should appear in the form. */
 export type FieldErrors<Field extends string> = Partial<Record<Field, string>>;
@@ -57,6 +57,25 @@ export function checkHabit(input: unknown): Checked<HabitSettings, HabitField> {
   const goal = checkGoal(goalFields, unit !== undefined, errors);
   if (!goal || Object.keys(errors).length > 0) return { ok: false, errors };
   return { ok: true, value: unit ? { name, unit, goal } : { name, goal } };
+}
+
+/**
+ * Checks a check-in before it is saved. The amount is optional, because some habits don't have one.
+ *
+ * Returns only the day, times and amount, or a message for each wrong field.
+ */
+export function checkCheckIn(input: unknown): Checked<CheckIn, keyof CheckIn>{
+  const {day, times, amount} = asFields(input);
+  const errors : FieldErrors<keyof CheckIn> = {};
+
+  if (!isDay(day)){errors.day = "Enter a real date"} 
+  if (!isWhole(times, TIMES_MAX)){errors.times = `Enter a whole number from 1 to ${TIMES_MAX}`};
+  if (isGiven(amount) && !isAmount(amount)){errors.amount = AMOUNT_MESSAGE} 
+
+  if (!isDay(day) || !isWhole(times, TIMES_MAX) || Object.keys(errors).length > 0) {
+    return {ok: false, errors};
+  }
+  return {ok: true, value: {day, times, ...(isGiven(amount) && { amount: Number(amount)})}};
 }
 
 /** Reads the goal and adds a message to `errors` for each part that is wrong. */

@@ -47,6 +47,14 @@ _Avoid_: Rest day, skipped
 The **Habit** started, stopped or switched partway through the **Period**, so falling short isn't a miss.
 _Avoid_: Ignored, partial
 
+## Stats
+
+**Streak**:
+How many **Periods** in a row were **Done**. A **Missed** one ends it, and the other results don't affect it.
+
+**Completion rate**:
+How often a **Habit** was **Done**, out of the **Periods** that were **Done** or **Missed**.
+
 ## Changes
 
 **Change**:
